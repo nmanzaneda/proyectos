@@ -4,6 +4,8 @@
 
 **Decidido con Natanael:** solo Última Zona, IcePresenter y Riftbastion; Astro con TypeScript; español por defecto e inglés; GitHub Pages con dirección gratis (el dominio se suma después); Última Zona destacado; Riftbastion como ficha «En desarrollo».
 
+**Cambio del 2026-12-22 (pedido de Natanael):** cada proyecto tiene su landing independiente, para asociarla al juego o compartirla sola (IcePresenter, en LinkedIn). Tiene su nombre, su menú y su imagen al compartir; los demás proyectos son un solo enlace al pie. La portada queda como índice.
+
 **Alternativas descartadas:** React/Next.js (más peso del necesario para un sitio informativo) y HTML a mano (repite todo en cada página e idioma).
 
 **Criterios**

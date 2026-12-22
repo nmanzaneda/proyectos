@@ -5,6 +5,8 @@ import Get from '../../components/Get.astro';
 import Shots from '../../components/Shots.astro';
 import { langPaths, texts } from '../../i18n';
 import { links } from '../../data/projects';
+import og from '../../assets/ice/og.jpg';
+import ogEn from '../../assets/ice/og-en.jpg';
 import display from '../../assets/ice/display.png';
 import musicians from '../../assets/ice/musicians.png';
 import presenter from '../../assets/ice/presenter.png';
@@ -14,7 +16,7 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang), c = t.ice, win = links.icePresenter.windows;
 ---
-<Base lang={lang} page="icepresenter" title={c.name} desc={c.desc} og={musicians} theme="ice">
+<Base lang={lang} page="icepresenter" title={c.name} desc={c.desc} og={lang === 'en' ? ogEn : og} theme="ice" brand={c.name} menu={[['features', c.menu[0]], ['needs', c.menu[1]], ['built', c.menu[2]]]}>
   <section class="hero stage">
     <div>
       <h1 class="big">{c.name}</h1>
@@ -27,15 +29,20 @@ const t = texts(lang), c = t.ice, win = links.icePresenter.windows;
       <figure class="monitor"><Image src={musicians} alt="" widths={[400, 700]} sizes="(max-width: 900px) 55vw, 340px" loading="eager" /><figcaption>{c.screenB}</figcaption></figure>
     </div>
   </section>
-  <section class="band light">
+  <section class="band light" id="features">
     <h2>{c.howT}</h2>
     <p class="sub">{c.howP}</p>
     <Image class="wide" src={presenter} alt={c.shots[0]} widths={[700, 1300, 2000]} sizes="(max-width: 1240px) 92vw, 1160px" loading="lazy" />
     <dl class="feats">{c.feats.map(([n, x]) => <div><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
   </section>
-  <section class="band">
+  <section class="band" id="needs">
     <h2>{c.reqT}</h2>
     <ul class="reqs">{c.reqs.map((r) => <li>{r}</li>)}</ul>
   </section>
   <Shots title={t.common.shots} items={[{ src: songs, text: c.shots[1] }, { src: setlists, text: c.shots[2] }]} note={c.sample} />
+  <section class="band alt" id="built">
+    <h2>{c.techT}</h2>
+    <p class="sub">{c.techP}</p>
+    <dl class="rows">{c.tech.map(([n, x]) => <div><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
+  </section>
 </Base>

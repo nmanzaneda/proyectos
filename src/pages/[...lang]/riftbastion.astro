@@ -6,18 +6,20 @@ import Get from '../../components/Get.astro';
 import Shots from '../../components/Shots.astro';
 import { langPaths, texts } from '../../i18n';
 import { links } from '../../data/projects';
+import og from '../../assets/rift/og.jpg';
+import ogEn from '../../assets/rift/og-en.jpg';
 import hero from '../../assets/rift/hero.png';
 import powers from '../../assets/rift/powers.png';
 import crowd from '../../assets/rift/crowd.png';
 import frost from '../../assets/rift/frost.png';
-import lobby from '../../assets/rift/lobby.png';
+import swamp from '../../assets/rift/swamp.png';
 import castle from '../../assets/rift/castle.png';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang), r = t.rift, dl = links.riftbastion.download;
-const colors = ['#ff8a2b', '#ffd34d', '#7ccf5a', '#b9a4f0', '#d5866a', '#7fd4f5'];
+const colors = ['#ff8a2b', '#ffd34d', '#7ccf5a', '#b9a4f0', '#b8c2cc', '#7fd4f5'];
 ---
-<Base lang={lang} page="riftbastion" title={r.name} desc={r.desc} og={hero} theme="rift">
+<Base lang={lang} page="riftbastion" title={r.name} desc={r.desc} og={lang === 'en' ? ogEn : og} theme="rift" brand={r.name} menu={[['factions', r.menu[0]], ['modes', r.menu[1]], ['shots', r.menu[2]]]}>
   <section class="hero rifthero">
     <Image src={hero} alt="" widths={[700, 1180]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div>
@@ -26,16 +28,16 @@ const colors = ['#ff8a2b', '#ffd34d', '#7ccf5a', '#b9a4f0', '#d5866a', '#7fd4f5'
       {dl ? <p class="acts"><Get href={dl} label={r.get} soon="" /></p> : <p class="devnote">{r.status}</p>}
     </div>
   </section>
-  <section class="band">
+  <section class="band" id="factions">
     <h2>{r.facT}</h2>
     <p class="sub">{r.facP}</p>
     <dl class="facs">{r.facs.map(([n, x], i) => <div style={`--c:${colors[i]}`}><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
   </section>
-  <section class="band alt">
+  <section class="band alt" id="modes">
     <h2>{r.modesT}</h2>
     <dl class="rows">{r.modes.map(([n, x]) => <div><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
   </section>
-  <Shots title={t.common.shots} items={[powers, crowd, frost, lobby].map((src, i) => ({ src, text: r.shots[i] }))} />
+  <Shots title={t.common.shots} items={[powers, crowd, frost, swamp].map((src, i) => ({ src, text: r.shots[i] }))} />
   <section class="closing">
     <Image src={castle} alt={r.shots[4]} widths={[700, 1300, 1920]} sizes="100vw" loading="lazy" />
     <p>{r.shots[4]}. {r.sample}</p>

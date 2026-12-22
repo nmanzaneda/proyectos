@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 interface Props { title: string; items: { src: ImageMetadata; text: string }[]; note?: string }
 const { title, items, note } = Astro.props;
 ---
-<section class="band shots">
+<section class="band shots" id="shots">
   <h2>{title}</h2>
   <div class="grid">
     {items.map(({ src, text }) => (

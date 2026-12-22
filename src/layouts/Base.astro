@@ -6,12 +6,12 @@ import type { ImageMetadata } from 'astro';
 import { texts, url, type Lang, type Page } from '../i18n';
 import { links } from '../data/projects';
 
-interface Props { lang: Lang; page: Page; title: string; desc: string; og: ImageMetadata; theme: string; noindex?: boolean }
-const { lang, page, title, desc, og, theme, noindex } = Astro.props;
+interface Props { lang: Lang; page: Page; title: string; desc: string; og: ImageMetadata; theme: string; noindex?: boolean; brand?: string; menu?: [string, string][] }
+const { lang, page, title, desc, og, theme, noindex, brand, menu } = Astro.props;
 const t = texts(lang);
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const abs = (p: string) => new URL(p, Astro.site).href;
-const items: [Page, string][] = [['ultima-zona', t.uz.name.split(':')[0]], ['icepresenter', t.ice.name], ['riftbastion', t.rift.name]];
+// Each project page is a landing of its own: its menu only moves inside it. The other projects are one link in the footer.
 ---
 <!doctype html>
 <html lang={lang}>
@@ -34,22 +34,23 @@ const items: [Page, string][] = [['ultima-zona', t.uz.name.split(':')[0]], ['ice
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={abs(og.src)} />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    <meta property="og:site_name" content={brand ?? 'Natanael Manzaneda'} />
     <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class={theme}>
     <a class="skip" href="#main">{t.nav.skip}</a>
     <header class="top">
-      <a class="me" href={url(lang)} aria-label={t.nav.home}>Natanael Manzaneda</a>
-      <nav aria-label={t.nav.label}>
-        {items.map(([p, name]) => <a href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{name}</a>)}
-      </nav>
+      <a class:list={['me', { brand }]} href={url(lang, page)}>{brand ?? 'Natanael Manzaneda'}</a>
+      {menu && <nav aria-label={t.nav.label}>{menu.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>}
       <a class="lang" href={url(other, page)} lang={other} hreflang={other}>{t.nav.lang}</a>
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
       <p>{t.common.foot}</p>
-      <p><slot name="foot" /><a href={links.github}>GitHub</a></p>
+      <p><slot name="foot" />{page && <a href={url(lang)}>{t.common.all}</a>}<a href={links.github}>GitHub</a></p>
     </footer>
   </body>
 </html>

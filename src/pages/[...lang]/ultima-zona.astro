@@ -7,6 +7,7 @@ import { langPaths, texts } from '../../i18n';
 import { links } from '../../data/projects';
 import hero from '../../assets/uz/hero.png';
 import og from '../../assets/uz/og.png';
+import ogEn from '../../assets/uz/og-en.png';
 import mage from '../../assets/uz/mago_sombrero.png';
 import paladin from '../../assets/uz/paladin_casco.png';
 import assassin from '../../assets/uz/asesino_capucha.png';
@@ -25,7 +26,7 @@ const { lang } = Astro.props;
 const t = texts(lang), u = t.uz, l = links.ultimaZona;
 const heroes = [mage, paladin, assassin, archer], bosses = [b1, b2, b3, b4, b5];
 ---
-<Base lang={lang} page="ultima-zona" title={u.name} desc={u.desc} og={og} theme="uz">
+<Base lang={lang} page="ultima-zona" title={u.name} desc={u.desc} og={lang === 'en' ? ogEn : og} theme="uz" brand={u.name} menu={[['classes', u.menu[0]], ['modes', u.menu[1]], ['shots', u.menu[2]]]}>
   <section class="hero uzhero">
     <img src={hero.src} width={hero.width} height={hero.height} alt="" fetchpriority="high" />
     <div>
@@ -38,7 +39,7 @@ const heroes = [mage, paladin, assassin, archer], bosses = [b1, b2, b3, b4, b5];
       {l.play && <p class="note">{u.playNote}</p>}
     </div>
   </section>
-  <section class="band">
+  <section class="band" id="classes">
     <h2>{u.classesT}</h2>
     <p class="sub">{u.classesP}</p>
     <ul class="heroes">
@@ -47,7 +48,7 @@ const heroes = [mage, paladin, assassin, archer], bosses = [b1, b2, b3, b4, b5];
       ))}
     </ul>
   </section>
-  <section class="band alt">
+  <section class="band alt" id="modes">
     <h2>{u.modesT}</h2>
     <dl class="rows">{u.modes.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
   </section>

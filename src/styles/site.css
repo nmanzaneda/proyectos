@@ -6,6 +6,7 @@
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 'Inter Variable', system-ui, sans-serif; overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -24,8 +25,10 @@ a { color: inherit; text-underline-offset: .2em; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top a:hover, .top [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .top .me { font: 600 1.1rem 'Outfit Variable', system-ui, sans-serif; }
+.top .brand { font-family: var(--head); font-size: 1.25rem; }
 .top nav { display: flex; gap: 1.25rem; margin-left: auto; }
 .top .lang { color: var(--soft); }
+.top .me:nth-last-child(2) { margin-right: auto; }
 @media (max-width: 760px) { .top nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .5rem; } .top .lang { margin-left: auto; } }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.75rem; color: var(--soft); font-size: .95rem; }
 .foot a { display: inline-block; padding-block: .5rem; margin-right: 1.25rem; }
