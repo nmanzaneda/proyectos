@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { texts, url } from '../i18n';
+import og from '../assets/uz/og.png';
+const es = texts('es').notFound, en = texts('en').notFound;
+---
+<Base lang="es" page="" title={es.title} desc={es.title} og={og} theme="uz" noindex>
+  <section class="band end"><h1>{es.title}</h1><a class="btn" href={url('es')}>{es.back}</a><p lang="en">{en.title}. <a href={url('en')}>{en.back}</a></p></section>
+</Base>

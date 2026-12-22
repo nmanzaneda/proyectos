@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/pixelify-sans';
+import '@fontsource-variable/cinzel';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Get from '../../components/Get.astro';
+import { langPaths, texts, url } from '../../i18n';
+import { links } from '../../data/projects';
+import hero from '../../assets/uz/hero.png';
+import og from '../../assets/uz/og.png';
+import musicians from '../../assets/ice/musicians.png';
+import rift from '../../assets/rift/hero.png';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+---
+<Base lang={lang} page="" title={t.home.title} desc={t.home.desc} og={og} theme="uz home">
+  <section class="intro">
+    <h1>{t.home.h1}</h1>
+    <p>{t.home.lead}</p>
+  </section>
+  <section class="hero uzhero">
+    <img src={hero.src} width={hero.width} height={hero.height} alt="" fetchpriority="high" />
+    <div>
+      <p class="status">{t.status.playable}</p>
+      <h2 class="big">{t.uz.name}</h2>
+      <p class="lead">{t.uz.lead}</p>
+      <p class="acts">
+        <Get href={links.ultimaZona.play} label={t.uz.play} soon={t.common.soon} />
+        <a class="btn second" href={url(lang, 'ultima-zona')}>{t.common.more}</a>
+      </p>
+    </div>
+  </section>
+  <div class="pair">
+    <section class="card ice">
+      <Image src={musicians} alt="" widths={[600, 1000]} sizes="(max-width: 800px) 100vw, 50vw" />
+      <div>
+        <p class="status">{links.icePresenter.windows ? t.ice.get : t.status.soon}</p>
+        <h2>{t.ice.name}</h2>
+        <p>{t.ice.lead}</p>
+        <a class="btn" href={url(lang, 'icepresenter')}>{t.common.more}<span class="vh">: {t.ice.name}</span></a>
+      </div>
+    </section>
+    <section class="card rift">
+      <Image src={rift} alt="" widths={[600, 1180]} sizes="(max-width: 800px) 100vw, 50vw" />
+      <div>
+        <p class="status">{t.status.dev}</p>
+        <h2>{t.rift.name}</h2>
+        <p>{t.rift.lead}</p>
+        <a class="btn" href={url(lang, 'riftbastion')}>{t.common.more}<span class="vh">: {t.rift.name}</span></a>
+      </div>
+    </section>
+  </div>
+</Base>

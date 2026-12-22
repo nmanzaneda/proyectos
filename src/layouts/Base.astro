@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
+import '../styles/site.css';
+import type { ImageMetadata } from 'astro';
+import { texts, url, type Lang, type Page } from '../i18n';
+import { links } from '../data/projects';
+
+interface Props { lang: Lang; page: Page; title: string; desc: string; og: ImageMetadata; theme: string; noindex?: boolean }
+const { lang, page, title, desc, og, theme, noindex } = Astro.props;
+const t = texts(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const items: [Page, string][] = [['ultima-zona', t.uz.name.split(':')[0]], ['icepresenter', t.ice.name], ['riftbastion', t.rift.name]];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" type="image/png" href={`${url('es')}favicon.png`} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(url(lang, page))} />
+        <link rel="alternate" hreflang="es" href={abs(url('es', page))} />
+        <link rel="alternate" hreflang="en" href={abs(url('en', page))} />
+        <link rel="alternate" hreflang="x-default" href={abs(url('es', page))} />
+        <meta property="og:url" content={abs(url(lang, page))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class={theme}>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <header class="top">
+      <a class="me" href={url(lang)} aria-label={t.nav.home}>Natanael Manzaneda</a>
+      <nav aria-label={t.nav.label}>
+        {items.map(([p, name]) => <a href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{name}</a>)}
+      </nav>
+      <a class="lang" href={url(other, page)} lang={other} hreflang={other}>{t.nav.lang}</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <p>{t.common.foot}</p>
+      <p><slot name="foot" /><a href={links.github}>GitHub</a></p>
+    </footer>
+  </body>
+</html>

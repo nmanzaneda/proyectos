@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/pixelify-sans';
+import Base from '../../layouts/Base.astro';
+import Get from '../../components/Get.astro';
+import Shots from '../../components/Shots.astro';
+import { langPaths, texts } from '../../i18n';
+import { links } from '../../data/projects';
+import hero from '../../assets/uz/hero.png';
+import og from '../../assets/uz/og.png';
+import mage from '../../assets/uz/mago_sombrero.png';
+import paladin from '../../assets/uz/paladin_casco.png';
+import assassin from '../../assets/uz/asesino_capucha.png';
+import archer from '../../assets/uz/arquero_sombrero.png';
+import b1 from '../../assets/uz/serpiente_reina.png';
+import b2 from '../../assets/uz/lobo_alfa.png';
+import b3 from '../../assets/uz/gorila_lava.png';
+import b4 from '../../assets/uz/leon_escarcha.png';
+import b5 from '../../assets/uz/dragon_abismo.png';
+import s1 from '../../assets/uz/shot-ice.png';
+import s2 from '../../assets/uz/shot-fire.png';
+import s3 from '../../assets/uz/shot-dungeon.png';
+import s4 from '../../assets/uz/shot-home.png';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang), u = t.uz, l = links.ultimaZona;
+const heroes = [mage, paladin, assassin, archer], bosses = [b1, b2, b3, b4, b5];
+---
+<Base lang={lang} page="ultima-zona" title={u.name} desc={u.desc} og={og} theme="uz">
+  <section class="hero uzhero">
+    <img src={hero.src} width={hero.width} height={hero.height} alt="" fetchpriority="high" />
+    <div>
+      <h1 class="big">{u.name}</h1>
+      <p class="lead">{u.lead}</p>
+      <p class="acts">
+        <Get href={l.play} label={u.play} soon={t.common.soon} />
+        <Get href={l.googlePlay} label={u.store} soon={t.common.soon} second />
+      </p>
+      {l.play && <p class="note">{u.playNote}</p>}
+    </div>
+  </section>
+  <section class="band">
+    <h2>{u.classesT}</h2>
+    <p class="sub">{u.classesP}</p>
+    <ul class="heroes">
+      {u.classes.map(([name, text], i) => (
+        <li><span class="sprite" style={`background-image:url(${heroes[i].src})`}></span><h3>{name}</h3><p>{text}</p></li>
+      ))}
+    </ul>
+  </section>
+  <section class="band alt">
+    <h2>{u.modesT}</h2>
+    <dl class="rows">{u.modes.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  </section>
+  <section class="band dungeon">
+    <h2>{u.bossesT}</h2>
+    <ul class="bosses">
+      {u.bosses.map((name, i) => <li><span class="sprite" style={`background-image:url(${bosses[i].src})`}></span>{name}</li>)}
+    </ul>
+  </section>
+  <Shots title={t.common.shots} items={[s1, s2, s3, s4].map((src, i) => ({ src, text: u.shots[i] }))} />
+  {l.play && <section class="band end"><h2>{u.end}</h2><Get href={l.play} label={u.play} soon="" /></section>}
+  {l.privacy && <a slot="foot" href={l.privacy}>{u.privacy}</a>}
+</Base>

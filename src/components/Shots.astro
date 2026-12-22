@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { title: string; items: { src: ImageMetadata; text: string }[]; note?: string }
+const { title, items, note } = Astro.props;
+---
+<section class="band shots">
+  <h2>{title}</h2>
+  <div class="grid">
+    {items.map(({ src, text }) => (
+      <figure>
+        <Image src={src} alt={text} widths={[480, 800, 1300]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" />
+        <figcaption>{text}</figcaption>
+      </figure>
+    ))}
+  </div>
+  {note && <p class="note">{note}</p>}
+</section>

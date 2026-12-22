@@ -1,0 +1,6 @@
+---
+// A download or play button. Without a link it reads as "coming soon" and is not clickable.
+interface Props { href: string | null; label: string; soon: string; second?: boolean }
+const { href, label, soon, second } = Astro.props;
+---
+{href ? <a class:list={['btn', { second }]} href={href}>{label}</a> : <span class="btn off">{label}: {soon}</span>}
