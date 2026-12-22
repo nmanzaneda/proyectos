@@ -26,7 +26,7 @@ export const en: Texts = {
     modesT: 'One short match or a whole evening',
     modes: [
       ['Duel', 'Twenty go in and the zone closes. Level up, pick upgrades and fight to be the last one standing. Bots fill the empty spots.'],
-      ['Dungeons', 'Five dungeons at three difficulties. Every boss drops gear for your hero.'],
+      ['Dungeons', 'Five dungeons at three difficulties. Win and take home gear for your hero.'],
       ['Endless tower', 'Climb as many floors as you can, alone or in a group. A new season starts every month.'],
       ['With friends', 'Open a room for up to four, share the link and play together.'],
     ],

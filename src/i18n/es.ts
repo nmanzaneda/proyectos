@@ -24,7 +24,7 @@ export const es = {
     modesT: 'Una partida corta o una noche entera',
     modes: [
       ['Duelo', 'Veinte entran y la zona se cierra. Subís de nivel, elegís mejoras y peleás por quedar último. Los bots completan los lugares libres.'],
-      ['Mazmorras', 'Cinco mazmorras en tres dificultades. Cada jefe suelta equipo para tu héroe.'],
+      ['Mazmorras', 'Cinco mazmorras en tres dificultades. Al ganar te llevás equipo para tu héroe.'],
       ['Torre infinita', 'Subí todos los pisos que puedas, solo o en grupo. Cada mes empieza una temporada nueva.'],
       ['Con amigos', 'Armá una sala de hasta cuatro, pasá el link y jueguen juntos.'],
     ],
@@ -44,7 +44,7 @@ export const es = {
     feats: [
       ['Canciones con acordes', 'Escribilas o importalas en .cho, .pro o .txt.'],
       ['Cambio de tono', 'Subí o bajá el tono y los acordes se acomodan solos.'],
-      ['Programas', 'Dejá lista la lista de canciones de cada fecha.'],
+      ['Programas', 'Armá de antemano las canciones de cada fecha.'],
       ['Más que letras', 'Versículos, imágenes, videos, PDF y PowerPoint.'],
       ['Tu estilo', 'Fondo, fuente, colores y tamaño, guardados para la próxima.'],
       ['En tu computadora', 'Las canciones y los archivos quedan guardados en tu PC.'],
