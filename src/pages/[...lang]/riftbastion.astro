@@ -9,6 +9,7 @@ import { links } from '../../data/projects';
 import og from '../../assets/rift/og.jpg';
 import ogEn from '../../assets/rift/og-en.jpg';
 import hero from '../../assets/rift/hero.png';
+import lobby from '../../assets/rift/lobby.png';
 import powers from '../../assets/rift/powers.png';
 import crowd from '../../assets/rift/crowd.png';
 import frost from '../../assets/rift/frost.png';
@@ -32,6 +33,10 @@ const colors = ['#ff8a2b', '#ffd34d', '#7ccf5a', '#b9a4f0', '#b8c2cc', '#7fd4f5'
     <h2>{r.facT}</h2>
     <p class="sub">{r.facP}</p>
     <dl class="facs">{r.facs.map(([n, x], i) => <div style={`--c:${colors[i]}`}><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
+    <figure class="lobby">
+      <Image src={lobby} alt={r.lobby} widths={[480, 800, 1220]} sizes="(max-width: 1000px) 92vw, 960px" loading="lazy" />
+      <figcaption>{r.lobby}</figcaption>
+    </figure>
   </section>
   <section class="band alt" id="modes">
     <h2>{r.modesT}</h2>

@@ -78,6 +78,7 @@ export const es = {
       ['Enanos', 'Rompen armaduras con golpes pesados.'],
       ['Elfos de Hielo', 'Frenan y congelan. Lo congelado no se cura.'],
     ],
+    lobby: 'La sala: ahí se eligen el modo, el mapa y la facción de cada uno',
     modesT: 'Tres maneras de defender',
     modes: [
       ['Clásico', 'Un camino por jugador y 40 oleadas para sobrevivir en equipo.'],

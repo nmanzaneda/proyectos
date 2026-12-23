@@ -95,7 +95,9 @@ a.btn:hover { filter: brightness(1.1); }
 .bosses .sprite { width: min(100%, 192px); margin: 0 auto .25rem; }
 .shots .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; }
 .shots img { width: 100%; }
-.shots figcaption { margin-top: .6rem; color: var(--soft); }
+.lobby { margin: 2.5rem 0 0; max-width: 960px; }
+.lobby img { width: 100%; height: auto; }
+.shots figcaption, .lobby figcaption { margin-top: .6rem; color: var(--soft); }
 .end { background: var(--acc); color: var(--on); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .end .btn { background: var(--bg); color: var(--ink); }
 

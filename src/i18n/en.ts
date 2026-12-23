@@ -80,6 +80,7 @@ export const en: Texts = {
       ['Dwarves', 'They break armor with heavy blows.'],
       ['Ice Elves', 'They slow and freeze. Frozen enemies cannot heal.'],
     ],
+    lobby: 'The lobby, where the team picks the mode, the map and each player’s faction',
     modesT: 'Three ways to defend',
     modes: [
       ['Classic', 'One road per player and 40 waves to survive as a team.'],
