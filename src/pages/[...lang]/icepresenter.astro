@@ -18,14 +18,15 @@ import setlists from '../../assets/ice/ice-setlists.png';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang), c = t.ice, win = links.icePresenter.windows;
+const demo = links.icePresenter.demo + (lang === 'en' ? '?lang=en' : '');
 ---
 <Base lang={lang} page="icepresenter" title={c.name} desc={c.desc} og={lang === 'en' ? ogEn : og} theme="ice" brand={c.name} menu={[['features', c.menu[0]], ['needs', c.menu[1]], ['built', c.menu[2]]]}>
   <section class="hero stage">
     <div>
       <h1 class="big">{c.name}</h1>
       <p class="lead">{c.lead}</p>
-      <p class="acts"><Get href={win} label={c.get} soon={t.common.soon} /></p>
-      {!win && <p class="note">{c.getNote}</p>}
+      <p class="acts"><a class="btn" href={demo}>{c.demo}</a><Get href={win} label={c.get} soon={t.common.soon} second /></p>
+      <p class="note">{c.getNote}</p>
     </div>
     <div class="screens">
       <figure class="wall"><Image src={display} alt="" widths={[600, 1100]} sizes="(max-width: 900px) 90vw, 640px" loading="eager" fetchpriority="high" /><figcaption>{c.screenA}</figcaption></figure>

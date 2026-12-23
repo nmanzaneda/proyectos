@@ -40,7 +40,8 @@ export const es = {
     desc: 'Programa para Windows que proyecta letras de canciones y les muestra los acordes a los músicos.',
     lead: 'La letra en el proyector para todos y los acordes en otra pantalla para los músicos, desde la misma computadora.',
     get: 'Descargar para Windows',
-    getNote: 'El instalador todavía no está publicado.',
+    demo: 'Probar demo', demoStatus: 'Demo online',
+    getNote: 'La demo se abre en el navegador, sin instalar nada.',
     screenA: 'El proyector', screenB: 'La pantalla de los músicos',
     howT: 'Manejás todo desde tu pantalla', howP: 'Elegís el programa del día, tocás una canción y vas pasando las diapositivas.',
     feats: [

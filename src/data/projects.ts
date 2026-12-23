@@ -5,7 +5,7 @@ export const links = {
     googlePlay: null as string | null,
     privacy: 'https://ultima-zona-juego.fly.dev/privacidad' as string | null,
   },
-  icePresenter: { windows: null as string | null },
+  icePresenter: { demo: '/proyectos/icepresenter/demo/', windows: null as string | null },
   riftbastion: { download: null as string | null },
   github: 'https://github.com/nmanzaneda',
 };

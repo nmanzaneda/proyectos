@@ -42,7 +42,8 @@ export const en: Texts = {
     desc: 'Windows software that projects song lyrics and shows the chords to the musicians.',
     lead: 'Lyrics on the projector for everyone and chords on a second screen for the musicians, from the same computer.',
     get: 'Download for Windows',
-    getNote: 'The installer is not published yet.',
+    demo: 'Try the demo', demoStatus: 'Online demo',
+    getNote: 'The demo opens in your browser, with nothing to install.',
     screenA: 'The projector', screenB: 'Musicians’ screen',
     howT: 'Run it all from your screen', howP: 'Pick the day’s program, choose a song and move through the slides.',
     feats: [

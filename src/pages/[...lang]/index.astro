@@ -35,7 +35,7 @@ const t = texts(lang);
     <section class="card ice">
       <Image src={musicians} alt="" widths={[600, 1000]} sizes="(max-width: 800px) 100vw, 50vw" />
       <div>
-        <p class="status">{links.icePresenter.windows ? t.ice.get : t.status.soon}</p>
+        <p class="status">{links.icePresenter.windows ? t.ice.get : t.ice.demoStatus}</p>
         <h2>{t.ice.name}</h2>
         <p>{t.ice.lead}</p>
         <a class="btn" href={url(lang, 'icepresenter')}>{t.common.more}<span class="vh">: {t.ice.name}</span></a>

@@ -7,7 +7,7 @@ const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith(
 let bad = 0, seen = 0;
 for (const page of pages) {
   const html = readFileSync(join('dist', page), 'utf8');
-  const refs = [...html.matchAll(/(?:href|src)="(\/[^"#]*)"|url\((\/[^)]+)\)/g)].map((m) => m[1] ?? m[2]);
+  const refs = [...html.matchAll(/(?:href|src)="(\/[^"#?]*)[^"]*"|url\((\/[^)]+)\)/g)].map((m) => m[1] ?? m[2]);
   for (const ref of refs) {
     seen++;
     const file = ref.startsWith(`${base}/`) ? join('dist', ref.slice(base.length)) : '';
