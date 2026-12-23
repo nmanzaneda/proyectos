@@ -10,6 +10,9 @@ import ogEn from '../../assets/ice/og-en.jpg';
 import display from '../../assets/ice/display.png';
 import musicians from '../../assets/ice/musicians.png';
 import presenter from '../../assets/ice/presenter.png';
+import phone from '../../assets/ice/phone.png';
+import toneG from '../../assets/ice/tone-g.png';
+import toneA from '../../assets/ice/tone-a.png';
 import songs from '../../assets/ice/ice-songs.png';
 import setlists from '../../assets/ice/ice-setlists.png';
 export const getStaticPaths = langPaths;
@@ -34,6 +37,26 @@ const t = texts(lang), c = t.ice, win = links.icePresenter.windows;
     <p class="sub">{c.howP}</p>
     <Image class="wide" src={presenter} alt={c.shots[0]} widths={[700, 1300, 2000]} sizes="(max-width: 1240px) 92vw, 1160px" loading="lazy" />
     <dl class="feats">{c.feats.map(([n, x]) => <div><dt>{n}</dt><dd>{x}</dd></div>)}</dl>
+  </section>
+  <section class="band live">
+    <div>
+      <h2>{c.linkT}</h2>
+      <p class="sub">{c.linkP}</p>
+      <p class="note">{c.linkNote}</p>
+    </div>
+    <Image class="phone" src={phone} alt={c.phone} widths={[500, 900, 1400]} sizes="(max-width: 900px) 92vw, 680px" loading="lazy" />
+  </section>
+  <section class="band alt">
+    <h2>{c.toneT}</h2>
+    <p class="sub">{c.toneP}</p>
+    <div class="tones">
+      {[toneG, toneA].map((src, i) => (
+        <figure>
+          <Image src={src} alt="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 600px" loading="lazy" />
+          <figcaption>{c.tones[i]}</figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
   <section class="band" id="needs">
     <h2>{c.reqT}</h2>

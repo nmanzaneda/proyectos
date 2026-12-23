@@ -113,6 +113,12 @@ a.btn:hover { filter: brightness(1.1); }
 .light .wide { width: 100%; margin-top: 2rem; border: 1px solid #cbd5e1; }
 .feats, .facs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.75rem 2.5rem; margin-top: 2.5rem; }
 .feats dd, .facs dd { margin-top: .35rem; color: var(--soft); }
+.live { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 3rem; align-items: center; }
+.phone { width: 100%; border: 10px solid #262c38; border-inline-width: 22px; border-radius: 34px; box-shadow: 0 0 80px #3b82f640; }
+.tones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.tones img { width: 100%; }
+.tones figcaption { margin-top: .6rem; font-weight: 600; }
+@media (max-width: 900px) { .live { grid-template-columns: 1fr; } .phone { border-width: 7px 15px; border-radius: 24px; } }
 .reqs { margin-top: 1.25rem; padding-left: 1.2rem; list-style: disc; font-size: 1.1rem; }
 .reqs li { margin-top: .5rem; }
 .facs dt { color: var(--c); }
